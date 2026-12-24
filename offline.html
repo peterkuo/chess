@@ -2099,7 +2099,7 @@ SOFTWARE.</pre></details>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 
 <script>
-const RELEASE = 'v002';</script>
+const RELEASE = 'v003';</script>
 <script>
 'use strict';
 
@@ -8628,12 +8628,12 @@ const ChessAI = (() => {
   }
 
   const LEVELS = {
-    1: { maxDepth: 2, timeMs: 140, jitter: 120 },
-    2: { maxDepth: 3, timeMs: 260, jitter: 55 },
-    3: { maxDepth: 4, timeMs: 520, jitter: 16 },
-    4: { maxDepth: 5, timeMs: 950, jitter: 0 },
-    5: { maxDepth: 6, timeMs: 1650, jitter: 0 },
-    6: { maxDepth: 8, timeMs: 2800, jitter: 0 }
+    1: { maxDepth: 2, qMaxPly: 6,  maxNodes: 2000,   timeMs: 90,  jitter: 140 },
+    2: { maxDepth: 2, qMaxPly: 10, maxNodes: 3500,   timeMs: 130, jitter: 55 },
+    3: { maxDepth: 3, qMaxPly: 12, maxNodes: 6000,   timeMs: 190, jitter: 20 },
+    4: { maxDepth: 3, qMaxPly: 8,  maxNodes: 7500,   timeMs: 240, jitter: 0 },
+    5: { maxDepth: 4, qMaxPly: 14, maxNodes: 26000,  timeMs: 350, jitter: 0 },
+    6: { maxDepth: 6, qMaxPly: 14, maxNodes: 115000, timeMs: 940, jitter: 0 }
   };
 
   const EVAL_PROFILES = {
@@ -8660,29 +8660,43 @@ const ChessAI = (() => {
   }
 
   function orderMoves(moves, ttMoveUci, killers, history) {
-    return moves.sort((a, b) => {
-      const scoreM = m => {
-        const u = E.moveToUci(m);
-        if (u === ttMoveUci) return 100000;
-        let s = 0;
+    const n = moves.length;
+    if (n <= 1) return moves;
+    const k0 = killers ? killers[0] : '';
+    const k1 = killers ? killers[1] : '';
+    const scored = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const m = moves[i];
+      const u = (ttMoveUci || k0 || k1 || history.size) ? E.moveToUci(m) : '';
+      let s = 0;
+      if (u && u === ttMoveUci) s = 100000;
+      else {
         if (m.captured) s += 10000 + (VAL[m.captured.toLowerCase()] || 100) * 10 - (VAL[m.piece.toLowerCase()] || 100);
         if (m.promo) s += 8000 + (VAL[m.promo] || 0);
-        if (killers && (u === killers[0] || u === killers[1])) s += 4000;
-        s += (history.get(u) || 0);
-        return s;
-      };
-      return scoreM(b) - scoreM(a);
-    });
+        if (u && (u === k0 || u === k1)) s += 4000;
+        if (u && history.size) s += (history.get(u) || 0);
+      }
+      scored[i] = { m, s };
+    }
+    scored.sort((a, b) => b.s - a.s);
+    for (let i = 0; i < n; i++) moves[i] = scored[i].m;
+    return moves;
   }
 
-  function makeSearcher(deadline, signal) {
+  function makeSearcher(deadline, signal, opts = {}) {
     const tt = new Map();
     const killers = Array.from({ length: 32 }, () => ['', '']);
     const history = new Map();
+    const maxNodes = opts.maxNodes || 0;
+    const qMaxPly = opts.qMaxPly != null ? opts.qMaxPly : 14;
     let nodes = 0;
     let stopped = false;
 
     function checkStop() {
+      if (maxNodes > 0 && nodes >= maxNodes) {
+        stopped = true;
+        return true;
+      }
       if ((nodes & 1023) === 0) {
         if ((signal && signal.aborted) || Date.now() >= deadline) stopped = true;
       }
@@ -8697,7 +8711,7 @@ const ChessAI = (() => {
         const stand = evaluate(st);
         if (stand >= beta) return beta;
         if (stand > alpha) alpha = stand;
-        if (ply >= 14) return alpha;
+        if (ply >= qMaxPly) return alpha;
       }
       const moves = E.generateLegalMoves(st, !inCheck);
       if (inCheck && moves.length === 0) return -MATE_SCORE + ply;
@@ -8804,7 +8818,10 @@ const ChessAI = (() => {
     }
 
     const deadline = startMs + timeBudget;
-    const searcher = makeSearcher(deadline, signal);
+    const searcher = makeSearcher(deadline, signal, {
+      maxNodes: opts.timeMs ? 0 : (cfg.maxNodes || 0),
+      qMaxPly: cfg.qMaxPly
+    });
     let bestMove = legal[0];
     let bestScore = -INF;
     let completedDepth = 1;
@@ -8814,11 +8831,12 @@ const ChessAI = (() => {
       if (signal && signal.aborted) break;
       const iterScored = [];
       let alpha = -INF;
-      const needExactRoot = cfg.jitter > 0;
+      const jitter = cfg.jitter || 0;
       for (const entry of scoredMoves) {
         const m = entry.move;
         const prev = E.applyMoveInPlace(st, m);
-        const sc = -searcher.negamax(st, depth - 1, -INF, needExactRoot ? INF : -alpha, 1);
+        const rootBeta = jitter > 0 ? Math.min(INF, -(alpha - jitter - 1)) : -alpha;
+        const sc = -searcher.negamax(st, depth - 1, -INF, rootBeta, 1);
         E.undoMoveInPlace(st, m, prev);
         if (searcher.isStopped()) break;
         iterScored.push({ move: m, score: sc });
@@ -8859,7 +8877,7 @@ const ChessAI = (() => {
 
   function evalAgainstOpponent(st, deepMyScore, oppCfg, searcher) {
     const replies = E.generateLegalMoves(st);
-    if (replies.length === 0) return E.isInCheck(st, st.turn) ? MATE_SCORE - 1 : 0;
+    if (replies.length === 0) return E.isInCheck(st.board, st.turn) ? MATE_SCORE - 1 : 0;
     const scores = [];
     const searchDepth = Math.max(0, oppCfg.depth - 1);
     const maxCheck = Math.min(replies.length, oppCfg.depth <= 1 ? replies.length : 18);
@@ -8955,6 +8973,7 @@ const ChessAI = (() => {
   }
 
   return {
+    LEVELS,
     chooseMoveAsync,
     evaluateMovesAsync,
     scoreToWinPct
