@@ -6,6 +6,10 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Chess — a calm, minimal offline Chess game against a 6-level AI with move evaluation, 100 classic studies, endgame setup, and PGN/FEN support.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chess">
+  <meta property="og:description" content="Chess — a calm, minimal offline Chess game against a 6-level AI with move evaluation, 100 classic studies, endgame setup, and PGN/FEN support.">
+  <meta property="og:url" content="https://peterkuo.github.io/chess/">
   <title>Chess</title>
   <!-- web:head -->
   <link rel="canonical" href="https://peterkuo.github.io/chess/">
@@ -346,6 +350,7 @@
     <div class="notation-section">
       <h3 id="exportSectionHeading" data-text="exportTitle">Export current game</h3>
       <div id="exportRoomBox" class="export-pair-card" hidden style="margin-bottom:8px">
+        <span id="exportRoomLabel" class="muted" style="font-size:0.8rem"></span>
         <div class="export-pair-btns">
           <button id="exportRoomLinkBtn" type="button" data-text="pvpCopyInvite">Copy invite link</button>
           <button id="exportRoomQrBtn" type="button" data-text="showQr">QR Code</button>
@@ -376,6 +381,10 @@
           <button id="copyStudyUrlBtn" type="button" class="export-card export-card-wide">
             <strong data-text="copyStudyUrl">Copy study link</strong>
             <span data-text="copyStudyUrlDesc">Opens a step-by-step replay from move 1</span>
+          </button>
+          <button id="shareAppUrlBtn" type="button" class="export-card export-card-wide">
+            <strong data-text="shareAppLink">Share app link</strong>
+            <span data-text="shareAppLinkDesc">Share or copy the clean official Chess URL</span>
           </button>
         </div>
       </div>
@@ -437,7 +446,7 @@
     </form>
     <div class="qr-panel qr-dialog-body">
       <div id="qrBox" class="qr-box"></div>
-      <p class="muted" data-text="qrCaption">Scan to open this exact position on another phone or tablet.</p>
+      <p id="qrDialogHint" class="muted" data-text="qrCaption">Scan to open this exact position on another phone or tablet.</p>
     </div>
   </dialog>
 

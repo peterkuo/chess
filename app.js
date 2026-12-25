@@ -20,6 +20,69 @@
   const LANG_KEY = CFG.id + '.language';
   const STATE_KEY = CFG.id + '.state';
   const PREFS_KEY = CFG.id + '.prefs';
+  const SCHEMA_VERSION = 1;
+
+  // --- Global Error Escape Hatch (non-intrusive; only visible on uncaught runtime errors) ---
+  (() => {
+    let shown = false;
+    const LABELS = {
+      en: ['Something unexpected happened.', 'Reload', 'Reset settings'],
+      'zh-TW': ['發生未預期錯誤，可重新載入或重設設定。', '重新載入', '重設設定'],
+      'zh-CN': ['发生未预期错误，可重新加载或重置设置。', '重新加载', '重置设置'],
+      ja: ['予期しないエラーが発生しました。', '再読み込み', '設定をリセット'],
+      ko: ['예기치 않은 오류가 발생했습니다.', '새로고침', '설정 초기화'],
+      es: ['Ocurrió un error inesperado.', 'Recargar', 'Restablecer'],
+      pt: ['Ocorreu um erro inesperado.', 'Recarregar', 'Redefinir'],
+      fr: ['Une erreur inattendue s’est produite.', 'Recharger', 'Réinitialiser'],
+      de: ['Ein unerwarteter Fehler ist aufgetreten.', 'Neu laden', 'Zurücksetzen'],
+      it: ['Si è verificato un errore imprevisto.', 'Ricarica', 'Reimposta'],
+      ru: ['Произошла непредвиденная ошибка.', 'Перезагрузить', 'Сбросить'],
+      tr: ['Beklenmeyen bir hata oluştu.', 'Yenile', 'Ayarları sıfırla'],
+      ar: ['حدث خطأ غير متوقع.', 'إعادة التحميل', 'إعادة الضبط'],
+      hi: ['कोई अप्रत्याशित त्रुटि हुई।', 'पुनः लोड करें', 'सेटिंग रीसेट'],
+      bn: ['একটি অপ্রত্যাশিত ত্রুটি ঘটেছে।', 'পুনরায় লোড', 'সেটিংস রিসেট'],
+      id: ['Terjadi kesalahan tak terduga.', 'Muat ulang', 'Reset pengaturan'],
+      vi: ['Đã xảy ra lỗi không mong muốn.', 'Tải lại', 'Đặt lại cài đặt'],
+      th: ['เกิดข้อผิดพลาดที่ไม่คาดคิด', 'โหลดใหม่', 'รีเซ็ตการตั้งค่า']
+    };
+    function shouldIgnore(msg, err) {
+      const s = String(msg || (err && err.message) || '');
+      return !s || /ResizeObserver loop|AbortError/i.test(s) || (err && err.name === 'AbortError');
+    }
+    function showRecovery(msg, err) {
+      if (shown || shouldIgnore(msg, err) || !document.body) return;
+      shown = true;
+      const lang = (document.documentElement.lang || navigator.language || 'en');
+      const key = lang.startsWith('zh-Hant') || lang === 'zh-TW' ? 'zh-TW'
+        : (lang.startsWith('zh') ? 'zh-CN' : (LABELS[lang] ? lang : (LABELS[lang.slice(0, 2)] ? lang.slice(0, 2) : 'en')));
+      const [text, reloadLabel, resetLabel] = LABELS[key] || LABELS.en;
+      const bar = document.createElement('div');
+      bar.className = 'fatal-banner';
+      bar.setAttribute('role', 'alert');
+      const msgEl = document.createElement('span');
+      msgEl.textContent = text;
+      const actions = document.createElement('div');
+      actions.className = 'fatal-banner-actions';
+      const reloadBtn = document.createElement('button');
+      reloadBtn.type = 'button';
+      reloadBtn.className = 'fatal-primary';
+      reloadBtn.textContent = reloadLabel;
+      reloadBtn.onclick = () => { location.replace(location.href); };
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.textContent = resetLabel;
+      resetBtn.onclick = () => {
+        try { localStorage.removeItem(PREFS_KEY); } catch {}
+        try { localStorage.removeItem(STATE_KEY); } catch {}
+        location.replace(location.href);
+      };
+      actions.append(resetBtn, reloadBtn);
+      bar.append(msgEl, actions);
+      document.body.appendChild(bar);
+    }
+    window.addEventListener('error', ev => showRecovery(ev.message, ev.error));
+    window.addEventListener('unhandledrejection', ev => showRecovery(ev.reason && ev.reason.message || ev.reason, ev.reason));
+  })();
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const CELL = 60;
@@ -75,7 +138,7 @@
   } catch {}
 
   function savePrefs() {
-    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ schemaVersion: SCHEMA_VERSION, ...prefs })); } catch {}
   }
 
   function effectiveEvalOpponent() {
@@ -233,7 +296,7 @@
     if (pvpMode !== 'ai') return;
     try {
       localStorage.setItem(STATE_KEY, JSON.stringify({
-        startFen, moves, cursor, playerSide, level
+        schemaVersion: SCHEMA_VERSION, startFen, moves, cursor, playerSide, level
       }));
     } catch {}
   }
@@ -241,10 +304,13 @@
   function loadState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
-      if (!raw || typeof raw !== 'object') return false;
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false;
+      const ver = Number.isInteger(raw.schemaVersion) ? raw.schemaVersion : 0;
+      if (ver > SCHEMA_VERSION) return false;
       if (typeof raw.startFen === 'string' && E.parseFen(raw.startFen)) startFen = raw.startFen;
-      if (Array.isArray(raw.moves)) moves = raw.moves.filter(m => typeof m === 'string');
+      if (Array.isArray(raw.moves)) moves = raw.moves.filter(m => typeof m === 'string' && /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(m));
       if (Number.isInteger(raw.cursor)) cursor = Math.max(0, Math.min(moves.length, raw.cursor));
+      else cursor = moves.length;
       if (raw.playerSide === 'w' || raw.playerSide === 'b') playerSide = raw.playerSide;
       if (Number.isInteger(raw.level) && raw.level >= 1 && raw.level <= MAX_LEVEL) {
         level = raw.level;
@@ -2034,10 +2100,21 @@
   el('studySearch').oninput = () => { studyQuery = el('studySearch').value; renderStudyLibrary(); };
 
   document.addEventListener('keydown', ev => {
+    const tag = ev.target && ev.target.tagName;
+    const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if (ev.key === 'Escape' && pendingPromo && !document.querySelector('dialog[open]')) {
+      pendingPromo = null;
+      if (promoBar) promoBar.hidden = true;
+      return;
+    }
+    if (!inField && !ev.ctrlKey && !ev.metaKey && !ev.altKey && ev.key === '?' && !document.querySelector('dialog[open]')) {
+      ev.preventDefault();
+      if (el('help')) el('help').click();
+      return;
+    }
     if (mode !== 'study' || !studyData) return;
     if (document.querySelector('dialog[open]')) return;
-    const tag = ev.target && ev.target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (inField) return;
     if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepStudy(-1); }
     else if (ev.key === 'ArrowRight') { ev.preventDefault(); stepStudy(1); }
     else if (ev.key === 'Home') { ev.preventDefault(); jumpStudy(0); }
@@ -2214,14 +2291,16 @@
   }
 
   let toastTimer = null;
+  let toastHideTimer = null;
   function showToast(msg, anchorEl = null) {
     const toast = el('appToast');
     if (!toast || !msg) return;
     toast.textContent = msg;
     const trigger = anchorEl || (document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null);
-    toast.classList.remove('is-anchored');
+    toast.classList.remove('is-anchored', 'show');
     toast.style.left = '';
     toast.style.top = '';
+    toast.style.bottom = '';
     toast.hidden = false;
     try {
       if (typeof toast.showPopover === 'function') {
@@ -2233,6 +2312,7 @@
       const r = trigger.getBoundingClientRect();
       if (r.width > 0 && r.height > 0) {
         toast.classList.add('is-anchored');
+        toast.style.bottom = 'auto';
         const tw = toast.offsetWidth || 180;
         const th = toast.offsetHeight || 36;
         const margin = 12;
@@ -2245,13 +2325,14 @@
     }
     toast.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
+    if (toastHideTimer) clearTimeout(toastHideTimer);
     toastTimer = setTimeout(() => {
       toast.classList.remove('show');
-      setTimeout(() => {
+      toastHideTimer = setTimeout(() => {
         try { if (typeof toast.hidePopover === 'function' && toast.matches(':popover-open')) toast.hidePopover(); } catch {}
         toast.hidden = true;
-      }, 220);
-    }, 2400);
+      }, 200);
+    }, 1800);
   }
 
   function tryCopySync(text) {
@@ -2457,6 +2538,22 @@
     const uciMoves = snap.moves.map(m => E.moveToUci(m));
     copyText(buildStudyShareUrl(snap.startFen, uciMoves, uciMoves.length, snap.studyId), el('exportStatus'), T().copiedStudyUrl, el('copyStudyUrlBtn'));
   };
+  if (el('shareAppUrlBtn')) {
+    el('shareAppUrlBtn').onclick = async () => {
+      const t = T();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: t.appTitle, text: t.shareAppLinkDesc, url: PUBLIC_URL });
+          if (el('exportStatus')) { el('exportStatus').className = 'inline-status'; el('exportStatus').textContent = t.sharedEndgame; }
+          showToast(t.sharedEndgame, el('shareAppUrlBtn'));
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      await copyText(PUBLIC_URL, el('exportStatus'), t.copiedUrl, el('shareAppUrlBtn'));
+    };
+  }
   el('importFile').onchange = async ev => {
     const file = ev.target.files?.[0];
     if (!file) return;
@@ -2749,6 +2846,10 @@
     languageEl.options[0].textContent = t.auto;
     languageEl.value = langChoice || 'auto';
     for (const id of ['language', 'help', 'close']) if (el(id)) el(id).setAttribute('aria-label', t[id]);
+    if (el('quickShareBtn')) {
+      el('quickShareBtn').setAttribute('aria-label', t.quickShare);
+      el('quickShareBtn').setAttribute('title', t.quickShare);
+    }
     levelSelect.setAttribute('aria-label', t.difficultyLabel);
     for (const node of document.querySelectorAll('[data-text]')) {
       const val = t[node.dataset.text];
