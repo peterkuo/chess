@@ -176,7 +176,7 @@ select {
 }
 
 #language {
-  max-width: 6.4rem;
+  max-width: 11rem;
 }
 
 button:active, .file-btn:active {
@@ -536,7 +536,12 @@ button:disabled {
   flex-direction: column;
 }
 
-.tray-piece.red { color: var(--red); }
+.tray-piece.white,
+.tray-piece.red {
+  color: #5c4628;
+  background: #fbf8f0;
+  border-color: #c8b48c;
+}
 .tray-piece.black { color: var(--black-piece); }
 
 .tray-piece.selected {
@@ -699,9 +704,10 @@ p { margin: 0.35rem 0; }
   text-align: center;
 }
 
+.eval-mini-sel.is-white,
 .eval-mini-sel.is-red {
-  color: var(--red);
-  border-color: rgba(181, 43, 39, 0.36);
+  color: #6b4e1e;
+  border-color: rgba(107, 78, 30, 0.42);
 }
 
 .eval-mini-sel.is-black {
@@ -750,8 +756,9 @@ p { margin: 0.35rem 0; }
   padding: 2px 4px;
 }
 
+.move-chip.is-white,
 .move-chip.is-red {
-  color: var(--red);
+  color: #6b4e1e;
 }
 
 .move-chip.is-black {
@@ -790,6 +797,12 @@ p { margin: 0.35rem 0; }
   touch-action: none;
 }
 
+.danger-btn.hold-confirm-btn {
+  background: #f6e2df;
+  color: var(--red);
+  border: 1px solid rgba(181, 43, 39, 0.42);
+}
+
 .hold-fill {
   position: absolute;
   inset: 0;
@@ -797,6 +810,10 @@ p { margin: 0.35rem 0; }
   background: #b52b27;
   transition: width 0.12s ease-out;
   pointer-events: none;
+}
+
+.hold-confirm-btn.is-holding {
+  color: #fff;
 }
 
 .hold-confirm-btn.is-holding .hold-fill {
@@ -1012,6 +1029,56 @@ p { margin: 0.35rem 0; }
 
 .export-card-wide {
   grid-column: 1 / -1;
+}
+
+.export-card-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.export-card-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  filter: brightness(0.94);
+}
+
+.export-card-primary strong {
+  color: var(--accent-ink);
+}
+
+.export-card-primary span {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.export-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.export-chip {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  justify-content: center;
+  text-align: center;
+}
+
+.export-chip:hover {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.export-chip strong {
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .export-pair-card {
@@ -1307,14 +1374,9 @@ pre {
     margin-inline-start: 0;
   }
   #levelSelect {
-    flex: 1.4 1 0;
+    flex: 1 1 0;
     min-width: 0;
     max-width: none;
-  }
-  #language {
-    flex: 0.85 1 0;
-    min-width: 0;
-    max-width: 92px;
   }
   .status-bar {
     grid-column: 2;
@@ -1559,6 +1621,11 @@ pre {
   padding-top: 6px;
   border-top: 1px solid var(--line);
 }
+.pvp-rules-box {
+  display: grid;
+  gap: 8px;
+}
+
 .pvp-code-row {
   width: 100%;
   display: flex;
@@ -1630,7 +1697,6 @@ pre {
           <option value="flip" data-text="pvpOrientFlip">Auto-flip (phone)</option>
         </select>
         <button id="pvpRulesBtn" type="button" class="mini-pill" hidden data-text="pvpRulesBtn">Rules</button>
-        <select id="language" aria-label="Language"></select>
         <button id="quickShareBtn" type="button" aria-label="Share" title="Share">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 5v4.06C7.83 9.76 4.1 13.78 3 19c2.52-3.38 6.13-4.96 11-5.05V18l7-6.5L14 5z"/></svg>
         </button>
@@ -1668,7 +1734,10 @@ pre {
     <div id="pvpDrawResignBar" class="pvp-banner" hidden>
       <div class="pvp-banner-actions">
         <button id="pvpBarDrawBtn" type="button" class="small-btn" data-text="pvpOfferDraw">Offer draw</button>
-        <button id="pvpBarResignBtn" type="button" class="small-btn danger-btn" data-text="pvpResign">Resign</button>
+        <button id="pvpBarResignBtn" type="button" class="small-btn danger-btn hold-confirm-btn">
+          <span class="hold-fill" aria-hidden="true"></span>
+          <span class="hold-label" data-text="pvpResign">Resign</span>
+        </button>
         <button id="pvpBarCancelBtn" type="button" class="small-btn" data-text="cancel">Cancel</button>
       </div>
     </div>
@@ -1790,6 +1859,10 @@ pre {
 
     <section class="help-group prefs-box">
       <h3 data-text="prefsTitle">Preferences</h3>
+      <div class="pref-row">
+        <span data-text="language">Language</span>
+        <select id="language" aria-label="Language"></select>
+      </div>
       <label class="toggle-row">
         <span data-text="soundLabel">Wood piece sound</span>
         <input id="soundToggle" type="checkbox" checked>
@@ -1929,25 +2002,23 @@ SOFTWARE.</pre></details>
       <div id="exportShareGroup">
         <p class="export-group-title" data-text="exportGroupPos">Current position (play from here)</p>
         <div class="export-grid">
-          <button id="shareEndgameBtn" type="button" class="export-card export-card-wide">
+          <button id="shareEndgameBtn" type="button" class="export-card export-card-wide export-card-primary">
             <strong data-text="shareEndgame">Share endgame</strong>
             <span data-text="shareEndgameDesc">Share board image + link for a friend to play</span>
           </button>
-          <button id="showQrBtn" type="button" class="export-card">
+        </div>
+        <div class="export-secondary-grid">
+          <button id="showQrBtn" type="button" class="export-chip">
             <strong data-text="showQr">QR Code</strong>
-            <span data-text="showQrDesc">Scan face-to-face to open this position</span>
           </button>
-          <button id="copyShareUrlBtn" type="button" class="export-card">
+          <button id="copyShareUrlBtn" type="button" class="export-chip">
             <strong data-text="copyEndgameUrl">Copy endgame link</strong>
-            <span data-text="copyEndgameUrlDesc">Link only — opens at this exact board</span>
           </button>
-          <button id="copyStudyUrlBtn" type="button" class="export-card export-card-wide">
+          <button id="copyStudyUrlBtn" type="button" class="export-chip">
             <strong data-text="copyStudyUrl">Copy study link</strong>
-            <span data-text="copyStudyUrlDesc">Opens a step-by-step replay from move 1</span>
           </button>
-          <button id="shareAppUrlBtn" type="button" class="export-card export-card-wide">
+          <button id="shareAppUrlBtn" type="button" class="export-chip">
             <strong data-text="shareAppLink">Share app link</strong>
-            <span data-text="shareAppLinkDesc">Share or copy the clean official Chess URL</span>
           </button>
         </div>
       </div>
@@ -2125,28 +2196,33 @@ SOFTWARE.</pre></details>
           <span id="pvpActiveInfo"></span>
           <button id="pvpActiveCopyBtn" type="button" class="small-btn" data-text="pvpCopyInvite">Copy invite link</button>
         </div>
-        <div class="pref-row">
-          <span data-text="pvpUndoRule">Undo rule</span>
-          <select id="pvpMidUndo" aria-label="Undo rule">
-            <option value="consent" data-text="pvpUndoConsent">Mutual consent</option>
-            <option value="none" data-text="pvpUndoNone">No undo</option>
-          </select>
+        <div id="pvpActiveRulesBox" class="pvp-rules-box">
+          <div class="pref-row">
+            <span data-text="pvpUndoRule">Undo rule</span>
+            <select id="pvpMidUndo" aria-label="Undo rule">
+              <option value="consent" data-text="pvpUndoConsent">Mutual consent</option>
+              <option value="none" data-text="pvpUndoNone">No undo</option>
+            </select>
+          </div>
+          <div class="pref-row">
+            <span data-text="pvpAssistRule">AI assist</span>
+            <select id="pvpMidAssist" aria-label="AI assist">
+              <option value="off" data-text="pvpAssistOff">Disabled</option>
+              <option value="both" data-text="pvpAssistBoth">Both sides</option>
+              <option value="red" data-text="pvpAssistWhite">White only</option>
+              <option value="black" data-text="pvpAssistBlack">Black only</option>
+            </select>
+          </div>
+          <button id="pvpProposeRulesBtn" type="button" class="primary-btn" data-text="pvpProposeRules">Propose rule change</button>
         </div>
-        <div class="pref-row">
-          <span data-text="pvpAssistRule">AI assist</span>
-          <select id="pvpMidAssist" aria-label="AI assist">
-            <option value="off" data-text="pvpAssistOff">Disabled</option>
-            <option value="both" data-text="pvpAssistBoth">Both sides</option>
-            <option value="red" data-text="pvpAssistWhite">White only</option>
-            <option value="black" data-text="pvpAssistBlack">Black only</option>
-          </select>
-        </div>
-        <button id="pvpProposeRulesBtn" type="button" class="primary-btn" data-text="pvpProposeRules">Propose rule change</button>
       </div>
-      <div class="btn-row">
+      <div id="pvpActiveActionRow" class="btn-row">
         <button id="pvpActiveDrawBtn" type="button" data-text="pvpOfferDraw">Offer draw</button>
         <button id="pvpActiveRematchBtn" type="button" data-text="pvpRematch">Rematch</button>
-        <button id="pvpActiveResignBtn" type="button" class="danger-btn" data-text="pvpResign">Resign</button>
+        <button id="pvpActiveResignBtn" type="button" class="danger-btn hold-confirm-btn">
+          <span class="hold-fill" aria-hidden="true"></span>
+          <span class="hold-label" data-text="pvpResign">Resign</span>
+        </button>
       </div>
       <button id="pvpActiveNotationBtn" type="button" data-text="exportTitle">Export current game</button>
       <button id="pvpLeaveBtn" type="button" data-text="pvpLeaveRoom">Leave room (vs AI)</button>
@@ -2170,7 +2246,7 @@ SOFTWARE.</pre></details>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 
 <script>
-const RELEASE = 'v004';</script>
+const RELEASE = 'v005';</script>
 <script>
 'use strict';
 
@@ -2408,6 +2484,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Hold to resign",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -2725,6 +2802,7 @@ const messages = {
     "pvpDecline": "婉拒",
     "pvpOfferDraw": "提議和棋",
     "pvpResign": "認輸",
+    "pvpHoldToResign": "長按以確認認輸",
     "pvpRematch": "再來一局",
     "pvpLeaveRoom": "離開雙人（回人機）",
     "pvpProposeRules": "送出變更提議",
@@ -3042,6 +3120,7 @@ const messages = {
     "pvpDecline": "婉拒",
     "pvpOfferDraw": "提议和棋",
     "pvpResign": "认输",
+    "pvpHoldToResign": "长按以确认认输",
     "pvpRematch": "再来一局",
     "pvpLeaveRoom": "离开双人（回人机）",
     "pvpProposeRules": "发送变更提议",
@@ -3359,6 +3438,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "長押しで投了を確定",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -3676,6 +3756,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "길게 눌러 기권 확인",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -3993,6 +4074,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Mantén pulsado para rendirte",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -4310,6 +4392,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Segure para desistir",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -4627,6 +4710,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Maintenez pour abandonner",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -4944,6 +5028,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Zum Aufgeben gedrückt halten",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -5261,6 +5346,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Tieni premuto per abbandonare",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -5578,6 +5664,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Удерживайте для сдачи",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -5895,6 +5982,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Terk etmek için basılı tutun",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -6212,6 +6300,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "اضغط مطولاً لتأكيد الاستسلام",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -6529,6 +6618,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "हार मानने के लिए दबाए रखें",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -6846,6 +6936,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "হার মানতে চেপে ধরুন",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -7163,6 +7254,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Tahan untuk menyerah",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -7480,6 +7572,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "Giữ để xác nhận đầu hàng",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -7797,6 +7890,7 @@ const messages = {
     "pvpDecline": "Decline",
     "pvpOfferDraw": "Offer draw",
     "pvpResign": "Resign",
+    "pvpHoldToResign": "กดค้างไว้เพื่อยืนยันการยอมแพ้",
     "pvpRematch": "Rematch",
     "pvpLeaveRoom": "Leave room (vs AI)",
     "pvpProposeRules": "Propose rule change",
@@ -11504,27 +11598,21 @@ if (typeof module !== 'undefined' && module.exports) {
   function renderMoveLog() {
     const logEl = el('moveLog');
     if (!logEl) return;
-    if (mode !== 'play') {
+    if (mode !== 'play' || moves.length === 0) {
       logEl.hidden = true;
+      logEl.innerHTML = '';
       return;
     }
     logEl.hidden = false;
     const t = T();
     logEl.innerHTML = '';
-    if (moves.length === 0) {
-      const empty = document.createElement('span');
-      empty.className = 'move-log-empty';
-      empty.textContent = t.moveLogEmpty;
-      logEl.appendChild(empty);
-      return;
-    }
     const items = describeMoveList(startFen, moves);
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       const ply = i + 1;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'move-chip' + (ply === cursor ? ' active' : '') + (ply > cursor ? ' future' : '');
+      btn.className = 'move-chip' + (it.side === 'w' ? ' is-white' : ' is-black') + (ply === cursor ? ' active' : '') + (ply > cursor ? ' is-future' : '');
       const txt = document.createElement('span');
       txt.textContent = `${ply}. ${it.san}`;
       btn.appendChild(txt);
@@ -11624,13 +11712,13 @@ if (typeof module !== 'undefined' && module.exports) {
         evalSlot.className = 'eval-slot is-triple';
         selfSel.hidden = false;
         oppSel.hidden = false;
-        selfSel.className = 'eval-mini-sel is-red';
+        selfSel.className = 'eval-mini-sel is-white';
         oppSel.className = 'eval-mini-sel is-black';
       } else {
         evalSlot.className = 'eval-slot is-pair';
         selfSel.hidden = false;
         oppSel.hidden = true;
-        selfSel.className = 'eval-mini-sel ' + (playerSide === 'w' ? 'is-red' : 'is-black');
+        selfSel.className = 'eval-mini-sel ' + (playerSide === 'w' ? 'is-white' : 'is-black');
       }
     }
     el('backToStudyBtn').hidden = !studyReturnPoint || pvpMode !== 'ai';
@@ -12200,7 +12288,6 @@ if (typeof module !== 'undefined' && module.exports) {
   levelSelect.onchange = () => {
     level = Number(levelSelect.value) || 3;
     saveState();
-    updateStartupStatus();
     if (evalEnabled && prefs.evalOpponent === 'auto' && (mode === 'play' || mode === 'study')) refreshEvaluation();
   };
 
@@ -12367,7 +12454,7 @@ if (typeof module !== 'undefined' && module.exports) {
       }
     };
     fillTray(el('trayBlack'), ['k', 'q', 'r', 'b', 'n', 'p'], 'black');
-    fillTray(el('trayWhite'), ['K', 'Q', 'R', 'B', 'N', 'P'], 'red');
+    fillTray(el('trayWhite'), ['K', 'Q', 'R', 'B', 'N', 'P'], 'white');
   }
 
   function handleSetupSquareTap(sq) {
@@ -12549,12 +12636,14 @@ if (typeof module !== 'undefined' && module.exports) {
       const chip = document.createElement('button');
       chip.type = 'button';
       const isAct = !studyBranch && studyCursor === i + 1;
-      chip.className = 'move-chip' + (info.side === 'w' ? ' is-red' : ' is-black') + (isAct ? ' active' : '');
-      chip.textContent = info.label;
-      if (info.captured) {
+      chip.className = 'move-chip' + (info.side === 'w' ? ' is-white' : ' is-black') + (isAct ? ' active' : '');
+      const txt = document.createElement('span');
+      txt.textContent = `${i + 1}. ${info.san}`;
+      chip.appendChild(txt);
+      if (info.cap) {
         const cap = document.createElement('span');
-        cap.className = 'move-cap';
-        cap.textContent = t.capturePrefix + E.PIECE_SYMBOLS[info.captured];
+        cap.className = 'cap-tag';
+        cap.textContent = t.capturePrefix + E.PIECE_SYMBOLS[info.cap];
         chip.appendChild(cap);
       }
       chip.onclick = () => jumpStudy(i + 1);
@@ -12633,7 +12722,7 @@ if (typeof module !== 'undefined' && module.exports) {
     const uci = E.moveToUci(move);
     if (!studyBranch && studyCursor < studyData.moves.length && studyData.moves[studyCursor] === uci) {
       const nextPly = studyCursor + 1;
-      const hitLabel = studyMoveLabels[studyCursor]?.label || uci;
+      const hitLabel = studyMoveLabels[studyCursor]?.san || uci;
       if (studyGuessMode) { studyGuessHits++; studyGuessTries++; }
       const pct = studyGuessTries > 0 ? Math.round((studyGuessHits / studyGuessTries) * 100) : 100;
       jumpStudy(nextPly, true);
@@ -13199,7 +13288,7 @@ if (typeof module !== 'undefined' && module.exports) {
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
         ctx.fillText(captionText || T().appTitle, 28, 960 + footerH / 2);
-        ctx.fillStyle = '#6c655a';
+        ctx.fillStyle = '#5d564c';
         ctx.font = '500 24px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(CFG.shortUrlLabel, 932, 960 + footerH / 2);
@@ -13491,10 +13580,7 @@ if (typeof module !== 'undefined' && module.exports) {
   const soundToggle = el('soundToggle');
   const evalProfileSelect = el('evalProfileSelect');
   const evalSelfSelect = el('evalSelfSelect');
-  const evalToggleBtn = el('evalToggleBtn');
   const evalOpponentSelect = el('evalOpponentSelect');
-  const evalOpponentPrefSelect = el('evalOpponentPrefSelect');
-  const startupModeSelect = el('startupModeSelect');
   soundToggle.checked = prefs.sound;
   soundToggle.onchange = () => { prefs.sound = soundToggle.checked; savePrefs(); };
   evalProfileSelect.value = prefs.evalProfile;
@@ -13504,12 +13590,6 @@ if (typeof module !== 'undefined' && module.exports) {
     savePrefs();
     if (evalEnabled && (mode === 'play' || mode === 'study')) refreshEvaluation();
   };
-  if (evalToggleBtn) {
-    evalToggleBtn.onclick = () => {
-      if (mode === 'play') evalBtn.onclick();
-      else if (mode === 'study' && el('studyEvalBtn')) el('studyEvalBtn').onclick();
-    };
-  }
   if (evalSelfSelect) {
     evalSelfSelect.onchange = () => {
       prefs.evalSelf = Math.max(1, Math.min(MAX_LEVEL, Number(evalSelfSelect.value) || MAX_LEVEL));
@@ -13521,38 +13601,10 @@ if (typeof module !== 'undefined' && module.exports) {
     const v = sourceSel.value;
     prefs.evalOpponent = v === 'auto' ? 'auto' : Math.max(1, Math.min(MAX_LEVEL, Number(v) || MAX_LEVEL));
     if (evalOpponentSelect) evalOpponentSelect.value = String(prefs.evalOpponent);
-    if (evalOpponentPrefSelect) evalOpponentPrefSelect.value = String(prefs.evalOpponent);
     savePrefs();
     if (evalEnabled && (mode === 'play' || mode === 'study')) refreshEvaluation();
   };
   if (evalOpponentSelect) evalOpponentSelect.onchange = () => onEvalOpponentChange(evalOpponentSelect);
-  if (evalOpponentPrefSelect) evalOpponentPrefSelect.onchange = () => onEvalOpponentChange(evalOpponentPrefSelect);
-  if (startupModeSelect) {
-    startupModeSelect.value = prefs.startupMode;
-    startupModeSelect.onchange = () => {
-      prefs.startupMode = startupModeSelect.value === 'fixed' ? 'fixed' : 'last';
-      savePrefs();
-      updateStartupStatus();
-    };
-  }
-  if (el('saveStartupBtn')) {
-    el('saveStartupBtn').onclick = () => {
-      prefs.startupMode = 'fixed';
-      prefs.fixedLevel = level;
-      if (startupModeSelect) startupModeSelect.value = 'fixed';
-      savePrefs();
-      updateStartupStatus(true);
-    };
-  }
-
-  function updateStartupStatus(justSaved = false) {
-    if (!el('startupStatus')) return;
-    const t = T();
-    const lvName = t['level' + prefs.fixedLevel];
-    if (justSaved) el('startupStatus').textContent = t.startupSaved.replace('{level}', lvName);
-    else if (prefs.startupMode === 'fixed') el('startupStatus').textContent = t.startupFixedInfo.replace('{level}', lvName);
-    else el('startupStatus').textContent = t.startupLastInfo;
-  }
 
   // --- Translation ---
   el('version').textContent = RELEASE;
@@ -13602,7 +13654,6 @@ if (typeof module !== 'undefined' && module.exports) {
       if (val !== undefined) node.innerHTML = val;
     }
     populateLevels();
-    updateStartupStatus();
     updateStatusAndButtons();
     renderBoard();
   }
@@ -13625,7 +13676,6 @@ if (typeof module !== 'undefined' && module.exports) {
   window.addEventListener('hashchange', checkHashLaunch);
   el('help').onclick = () => {
     el('copyUrlStatus').textContent = '';
-    updateStartupStatus();
     helpDialog.showModal();
   };
 
@@ -14233,10 +14283,55 @@ if (typeof module !== 'undefined' && module.exports) {
     updateStatusAndButtons();
     renderBoard();
   };
+  function bindHoldConfirm(btn, onConfirm, holdMs = 650) {
+    if (!btn) return;
+    let timer = null;
+    let fired = false;
+    const cancel = (showHint = false) => {
+      const wasHolding = Boolean(timer);
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      btn.classList.remove('is-holding');
+      if (showHint && wasHolding && !fired) {
+        showToast(T().pvpHoldToResign, btn);
+      }
+    };
+    const start = () => {
+      if (btn.disabled || timer) return;
+      fired = false;
+      btn.classList.add('is-holding');
+      timer = setTimeout(() => {
+        timer = null;
+        fired = true;
+        btn.classList.remove('is-holding');
+        onConfirm();
+      }, holdMs);
+    };
+    btn.addEventListener('pointerdown', e => {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      start();
+    });
+    btn.addEventListener('pointerup', () => cancel(true));
+    btn.addEventListener('pointerleave', () => cancel(false));
+    btn.addEventListener('pointercancel', () => cancel(false));
+    btn.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+        e.preventDefault();
+        start();
+      }
+    });
+    btn.addEventListener('keyup', e => {
+      if (e.key === 'Enter' || e.key === ' ') cancel(true);
+    });
+    btn.addEventListener('blur', () => cancel(false));
+  }
   if (el('pvpBarDrawBtn')) el('pvpBarDrawBtn').onclick = sendDrawOffer;
   if (el('pvpActiveDrawBtn')) el('pvpActiveDrawBtn').onclick = sendDrawOffer;
-  if (el('pvpBarResignBtn')) el('pvpBarResignBtn').onclick = sendResign;
-  if (el('pvpActiveResignBtn')) el('pvpActiveResignBtn').onclick = sendResign;
+  bindHoldConfirm(el('pvpBarResignBtn'), sendResign, 650);
+  bindHoldConfirm(el('pvpActiveResignBtn'), sendResign, 650);
   if (el('pvpBarCancelBtn')) el('pvpBarCancelBtn').onclick = () => { el('pvpDrawResignBar').hidden = true; };
   if (el('pvpActiveRematchBtn')) {
     el('pvpActiveRematchBtn').onclick = () => {

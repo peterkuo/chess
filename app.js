@@ -762,27 +762,21 @@
   function renderMoveLog() {
     const logEl = el('moveLog');
     if (!logEl) return;
-    if (mode !== 'play') {
+    if (mode !== 'play' || moves.length === 0) {
       logEl.hidden = true;
+      logEl.innerHTML = '';
       return;
     }
     logEl.hidden = false;
     const t = T();
     logEl.innerHTML = '';
-    if (moves.length === 0) {
-      const empty = document.createElement('span');
-      empty.className = 'move-log-empty';
-      empty.textContent = t.moveLogEmpty;
-      logEl.appendChild(empty);
-      return;
-    }
     const items = describeMoveList(startFen, moves);
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       const ply = i + 1;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'move-chip' + (ply === cursor ? ' active' : '') + (ply > cursor ? ' future' : '');
+      btn.className = 'move-chip' + (it.side === 'w' ? ' is-white' : ' is-black') + (ply === cursor ? ' active' : '') + (ply > cursor ? ' is-future' : '');
       const txt = document.createElement('span');
       txt.textContent = `${ply}. ${it.san}`;
       btn.appendChild(txt);
@@ -882,13 +876,13 @@
         evalSlot.className = 'eval-slot is-triple';
         selfSel.hidden = false;
         oppSel.hidden = false;
-        selfSel.className = 'eval-mini-sel is-red';
+        selfSel.className = 'eval-mini-sel is-white';
         oppSel.className = 'eval-mini-sel is-black';
       } else {
         evalSlot.className = 'eval-slot is-pair';
         selfSel.hidden = false;
         oppSel.hidden = true;
-        selfSel.className = 'eval-mini-sel ' + (playerSide === 'w' ? 'is-red' : 'is-black');
+        selfSel.className = 'eval-mini-sel ' + (playerSide === 'w' ? 'is-white' : 'is-black');
       }
     }
     el('backToStudyBtn').hidden = !studyReturnPoint || pvpMode !== 'ai';
@@ -1458,7 +1452,6 @@
   levelSelect.onchange = () => {
     level = Number(levelSelect.value) || 3;
     saveState();
-    updateStartupStatus();
     if (evalEnabled && prefs.evalOpponent === 'auto' && (mode === 'play' || mode === 'study')) refreshEvaluation();
   };
 
@@ -1625,7 +1618,7 @@
       }
     };
     fillTray(el('trayBlack'), ['k', 'q', 'r', 'b', 'n', 'p'], 'black');
-    fillTray(el('trayWhite'), ['K', 'Q', 'R', 'B', 'N', 'P'], 'red');
+    fillTray(el('trayWhite'), ['K', 'Q', 'R', 'B', 'N', 'P'], 'white');
   }
 
   function handleSetupSquareTap(sq) {
@@ -1807,12 +1800,14 @@
       const chip = document.createElement('button');
       chip.type = 'button';
       const isAct = !studyBranch && studyCursor === i + 1;
-      chip.className = 'move-chip' + (info.side === 'w' ? ' is-red' : ' is-black') + (isAct ? ' active' : '');
-      chip.textContent = info.label;
-      if (info.captured) {
+      chip.className = 'move-chip' + (info.side === 'w' ? ' is-white' : ' is-black') + (isAct ? ' active' : '');
+      const txt = document.createElement('span');
+      txt.textContent = `${i + 1}. ${info.san}`;
+      chip.appendChild(txt);
+      if (info.cap) {
         const cap = document.createElement('span');
-        cap.className = 'move-cap';
-        cap.textContent = t.capturePrefix + E.PIECE_SYMBOLS[info.captured];
+        cap.className = 'cap-tag';
+        cap.textContent = t.capturePrefix + E.PIECE_SYMBOLS[info.cap];
         chip.appendChild(cap);
       }
       chip.onclick = () => jumpStudy(i + 1);
@@ -1891,7 +1886,7 @@
     const uci = E.moveToUci(move);
     if (!studyBranch && studyCursor < studyData.moves.length && studyData.moves[studyCursor] === uci) {
       const nextPly = studyCursor + 1;
-      const hitLabel = studyMoveLabels[studyCursor]?.label || uci;
+      const hitLabel = studyMoveLabels[studyCursor]?.san || uci;
       if (studyGuessMode) { studyGuessHits++; studyGuessTries++; }
       const pct = studyGuessTries > 0 ? Math.round((studyGuessHits / studyGuessTries) * 100) : 100;
       jumpStudy(nextPly, true);
@@ -2457,7 +2452,7 @@
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
         ctx.fillText(captionText || T().appTitle, 28, 960 + footerH / 2);
-        ctx.fillStyle = '#6c655a';
+        ctx.fillStyle = '#5d564c';
         ctx.font = '500 24px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(CFG.shortUrlLabel, 932, 960 + footerH / 2);
@@ -2749,10 +2744,7 @@
   const soundToggle = el('soundToggle');
   const evalProfileSelect = el('evalProfileSelect');
   const evalSelfSelect = el('evalSelfSelect');
-  const evalToggleBtn = el('evalToggleBtn');
   const evalOpponentSelect = el('evalOpponentSelect');
-  const evalOpponentPrefSelect = el('evalOpponentPrefSelect');
-  const startupModeSelect = el('startupModeSelect');
   soundToggle.checked = prefs.sound;
   soundToggle.onchange = () => { prefs.sound = soundToggle.checked; savePrefs(); };
   evalProfileSelect.value = prefs.evalProfile;
@@ -2762,12 +2754,6 @@
     savePrefs();
     if (evalEnabled && (mode === 'play' || mode === 'study')) refreshEvaluation();
   };
-  if (evalToggleBtn) {
-    evalToggleBtn.onclick = () => {
-      if (mode === 'play') evalBtn.onclick();
-      else if (mode === 'study' && el('studyEvalBtn')) el('studyEvalBtn').onclick();
-    };
-  }
   if (evalSelfSelect) {
     evalSelfSelect.onchange = () => {
       prefs.evalSelf = Math.max(1, Math.min(MAX_LEVEL, Number(evalSelfSelect.value) || MAX_LEVEL));
@@ -2779,38 +2765,10 @@
     const v = sourceSel.value;
     prefs.evalOpponent = v === 'auto' ? 'auto' : Math.max(1, Math.min(MAX_LEVEL, Number(v) || MAX_LEVEL));
     if (evalOpponentSelect) evalOpponentSelect.value = String(prefs.evalOpponent);
-    if (evalOpponentPrefSelect) evalOpponentPrefSelect.value = String(prefs.evalOpponent);
     savePrefs();
     if (evalEnabled && (mode === 'play' || mode === 'study')) refreshEvaluation();
   };
   if (evalOpponentSelect) evalOpponentSelect.onchange = () => onEvalOpponentChange(evalOpponentSelect);
-  if (evalOpponentPrefSelect) evalOpponentPrefSelect.onchange = () => onEvalOpponentChange(evalOpponentPrefSelect);
-  if (startupModeSelect) {
-    startupModeSelect.value = prefs.startupMode;
-    startupModeSelect.onchange = () => {
-      prefs.startupMode = startupModeSelect.value === 'fixed' ? 'fixed' : 'last';
-      savePrefs();
-      updateStartupStatus();
-    };
-  }
-  if (el('saveStartupBtn')) {
-    el('saveStartupBtn').onclick = () => {
-      prefs.startupMode = 'fixed';
-      prefs.fixedLevel = level;
-      if (startupModeSelect) startupModeSelect.value = 'fixed';
-      savePrefs();
-      updateStartupStatus(true);
-    };
-  }
-
-  function updateStartupStatus(justSaved = false) {
-    if (!el('startupStatus')) return;
-    const t = T();
-    const lvName = t['level' + prefs.fixedLevel];
-    if (justSaved) el('startupStatus').textContent = t.startupSaved.replace('{level}', lvName);
-    else if (prefs.startupMode === 'fixed') el('startupStatus').textContent = t.startupFixedInfo.replace('{level}', lvName);
-    else el('startupStatus').textContent = t.startupLastInfo;
-  }
 
   // --- Translation ---
   el('version').textContent = RELEASE;
@@ -2860,7 +2818,6 @@
       if (val !== undefined) node.innerHTML = val;
     }
     populateLevels();
-    updateStartupStatus();
     updateStatusAndButtons();
     renderBoard();
   }
@@ -2883,7 +2840,6 @@
   window.addEventListener('hashchange', checkHashLaunch);
   el('help').onclick = () => {
     el('copyUrlStatus').textContent = '';
-    updateStartupStatus();
     helpDialog.showModal();
   };
 
@@ -3491,10 +3447,55 @@
     updateStatusAndButtons();
     renderBoard();
   };
+  function bindHoldConfirm(btn, onConfirm, holdMs = 650) {
+    if (!btn) return;
+    let timer = null;
+    let fired = false;
+    const cancel = (showHint = false) => {
+      const wasHolding = Boolean(timer);
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      btn.classList.remove('is-holding');
+      if (showHint && wasHolding && !fired) {
+        showToast(T().pvpHoldToResign, btn);
+      }
+    };
+    const start = () => {
+      if (btn.disabled || timer) return;
+      fired = false;
+      btn.classList.add('is-holding');
+      timer = setTimeout(() => {
+        timer = null;
+        fired = true;
+        btn.classList.remove('is-holding');
+        onConfirm();
+      }, holdMs);
+    };
+    btn.addEventListener('pointerdown', e => {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      start();
+    });
+    btn.addEventListener('pointerup', () => cancel(true));
+    btn.addEventListener('pointerleave', () => cancel(false));
+    btn.addEventListener('pointercancel', () => cancel(false));
+    btn.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+        e.preventDefault();
+        start();
+      }
+    });
+    btn.addEventListener('keyup', e => {
+      if (e.key === 'Enter' || e.key === ' ') cancel(true);
+    });
+    btn.addEventListener('blur', () => cancel(false));
+  }
   if (el('pvpBarDrawBtn')) el('pvpBarDrawBtn').onclick = sendDrawOffer;
   if (el('pvpActiveDrawBtn')) el('pvpActiveDrawBtn').onclick = sendDrawOffer;
-  if (el('pvpBarResignBtn')) el('pvpBarResignBtn').onclick = sendResign;
-  if (el('pvpActiveResignBtn')) el('pvpActiveResignBtn').onclick = sendResign;
+  bindHoldConfirm(el('pvpBarResignBtn'), sendResign, 650);
+  bindHoldConfirm(el('pvpActiveResignBtn'), sendResign, 650);
   if (el('pvpBarCancelBtn')) el('pvpBarCancelBtn').onclick = () => { el('pvpDrawResignBar').hidden = true; };
   if (el('pvpActiveRematchBtn')) {
     el('pvpActiveRematchBtn').onclick = () => {
