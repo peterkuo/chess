@@ -8,5 +8,5 @@ const ChessConfig = {
   shortUrlLabel: 'peterkuo.github.io/chess',
   downloadPrefix: 'chess',
   levels: [1, 2, 3, 4, 5, 6],
-  defaultLevel: 3
+  defaultLevel: 2
 };

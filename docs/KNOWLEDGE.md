@@ -35,6 +35,7 @@
 - `2026-12-24`｜L1–L6 分級校準（v003）｜透過 `tools/calibrate-levels.mjs` 鎖定單調階梯與零漏殺，並移植校準後的 L1–L5 至下游 `chess-master`。
 - `2026-12-24`｜三檔漸進評估｜支援 `fast` / `deep` / `ultra`，搭配 `opponentLevel` 換算新手友善勝率。
 - `2026-12-25`｜R053 分享與 R2 防禦性前端（v004）｜保留右上角彎箭頭獨立分享彈窗（對齊棋類憲法），補上「分享此網站連結」一鍵 `navigator.share`／複製乾淨正式網址卡片與 18 語系翻譯；`localStorage` 加 `schemaVersion: 1`、全域錯誤逃生出口、Open Graph、`--radius`／`--tap-min: 44px`、`prefers-reduced-motion` 與 GitHub Actions CI（`.github/workflows/verify.yml`＋`tools/smoke.mjs`）。
+- `2026-12-26`｜R106 全面體檢與修繕（v006）｜完成猜招防洩題（暫停／隱藏評估＋鎖定評估鈕）與兩段式提示（起點圈→正解箭頭、提示步不計純命中）、補齊 `classics.js` 12 局完整歷史名局（100 局全數引擎驗證）、`#moveLog`／`#studyMoves` 標準雙欄回合格式與 `statusMeta` 回合同步、全 18 語系 `level6`/`helpLevels`/`studyHint*` 補齊與誠實純 JS 引擎表述、首次預設難度改為 Lv.2。
 
 ### 踩坑與解法（防重踩）
 - `2026-12-25`｜錨定 Toast 垂直拉長｜`.app-toast` 預設有 `bottom: max(...)`，JS 設 `top` 定位時未清除 `bottom`，且 JS class 為 `.is-anchored` 而 CSS 寫成 `.anchored` → 已統一相容並在錨定時設 `bottom: auto`、改為 `1800ms` 淡出。
@@ -44,3 +45,4 @@
 ## 📥 第四層：近期討論收件區（待壓縮）
 
 - `2026-12-25`｜完成 R2 規範升級（對齊 `webapp-kit` `d6540e5`）、封存 `v002`/`v003`、編版發布 `v004`，待後續決定是否單向同步 UI 至 `chess-master`。
+- `2026-12-26`｜完成 `v005` Wave1-PublicFix（打譜著法列修復、觀戰 UI 修正、長按認輸防誤觸、白方暖棕棋譜標色與首屏瘦身）與 `v006` R106 五大項目修繕（猜招防洩題＋兩段提示、12 局完整名局、雙欄棋譜編號、18 語系誠實引擎表述、預設 Lv.2），待使用者確認是否 `git & gh`。

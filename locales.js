@@ -79,7 +79,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 Pure-JS AI Levels:</strong> Pure-JavaScript Alpha-Beta engine from Beginner to Grandmaster Max (actual playing strength depends on device speed and thinking time), plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages — 100% offline.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -317,7 +317,11 @@ const messages = {
     "shareEndgameText": "Can you solve this chess position? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Board image saved and link copied.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Hint",
+    "studyHintPiece": "Hint: move the highlighted piece on {sq}",
+    "studyHintMove": "Hint: try {move}",
+    "studyGuessHintsUsed": "{n} hint(s) used"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -397,7 +401,7 @@ const messages = {
     "urlConfirmEndgame": "此網址將進入殘局擺盤模式。",
     "helpPlay": "<strong>玩法：</strong>點選棋子，再點高亮格即可走棋。完整支援王車易位、吃過路兵與兵升變；隨時可按「換手」改執另一方。",
     "helpTools": "<strong>工具列：</strong>「悔棋／前進」可連續復原或重做；「評估」即時顯示前幾好步與勝率徽章（點數字可直接走該步）；「棋局」內含開新局、100 局名局打譜、擺設殘局與 PGN／FEN 存取。",
-    "helpLevels": "<strong>六級純 JS 棋力：</strong>從初學入門到宗師極限，搭配三段漸進式評估（快速／深度／全力），完全離線運作。",
+    "helpLevels": "<strong>六級純 JS 引擎：</strong>內建純 JavaScript Alpha-Beta 搜尋引擎（從初學入門到宗師極限，實際棋力依裝置速度與思考時間而異），搭配三段漸進式評估（快速／深度／全力）與勝率排序徽章，100% 離線運作。",
     "prefsTitle": "偏好設定",
     "soundLabel": "木頭落子音效",
     "startupModeLabel": "下次開啟預設難度",
@@ -635,7 +639,11 @@ const messages = {
     "shareEndgameText": "來解這盤西洋棋殘局！（{turn}）",
     "shareEndgameTitle": "分享殘局",
     "savedEndgameImgAndCopied": "已儲存盤面圖並複製網址。",
-    "copiedEndgameShare": "已複製分享網址。"
+    "copiedEndgameShare": "已複製分享網址。",
+    "studyHint": "💡 提示",
+    "studyHintPiece": "提示：請移動標示的棋子（{sq}）",
+    "studyHintMove": "提示：試試 {move}",
+    "studyGuessHintsUsed": "已用提示 {n} 次"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -715,7 +723,7 @@ const messages = {
     "urlConfirmEndgame": "此链接将进入残局摆盘模式。",
     "helpPlay": "<strong>玩法：</strong>点选棋子，再点高亮格即可走棋。完整支持王车易位、吃过路兵与兵升变；随时可按“换手”改执另一方。",
     "helpTools": "<strong>工具栏：</strong>“悔棋／前进”可连续复原或重做；“评估”实时显示前几好步与胜率徽章（点数字可直接走该步）；“棋局”内含开新局、100 局名局打谱、摆设残局与 PGN／FEN 存取。",
-    "helpLevels": "<strong>六级纯 JS 棋力：</strong>从初学入门到宗师极限，搭配三段渐进式评估（快速／深度／全力），完全离线运作。",
+    "helpLevels": "<strong>六级纯 JS 引擎：</strong>内置纯 JavaScript Alpha-Beta 搜索引擎（从初学入门到宗师极限，实际棋力依设备速度与思考时间而异），搭配三段渐进式评估（快速／深度／全力）与胜率排序徽章，100% 离线运行。",
     "prefsTitle": "偏好设置",
     "soundLabel": "木头落子音效",
     "startupModeLabel": "下次启动默认难度",
@@ -953,7 +961,11 @@ const messages = {
     "shareEndgameText": "来解这盘国际象棋残局！（{turn}）",
     "shareEndgameTitle": "分享残局",
     "savedEndgameImgAndCopied": "已保存盘面图并复制网址。",
-    "copiedEndgameShare": "已复制分享链接。"
+    "copiedEndgameShare": "已复制分享链接。",
+    "studyHint": "💡 提示",
+    "studyHintPiece": "提示：请移动标示的棋子（{sq}）",
+    "studyHintMove": "提示：试试 {move}",
+    "studyGuessHintsUsed": "已用提示 {n} 次"
   },
   "ja": {
     "name": "日本語",
@@ -1033,7 +1045,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6段階純 JS エンジン：</strong>初級〜最高難度までの純 JavaScript Alpha-Beta 探索エンジン（実戦棋力は端末速度と思考時間により変動）。高速／精密／全力の段階的評価と勝率バッジ付きでオフライン完全対応。",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -1080,7 +1092,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "グランドマスター極限",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -1271,7 +1283,11 @@ const messages = {
     "shareEndgameText": "このチェス局面を解けますか？（{turn}）",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "盤面画像を保存しリンクをコピーしました。",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 ヒント",
+    "studyHintPiece": "ヒント：{sq} の駒を動かしてください",
+    "studyHintMove": "ヒント：{move} を試してください",
+    "studyGuessHintsUsed": "ヒント使用 {n} 回"
   },
   "ko": {
     "name": "한국어",
@@ -1351,7 +1367,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6단계 순수 JS 엔진:</strong> 입문부터 최고 단계까지 순수 JavaScript Alpha-Beta 탐색 엔진(실제 기력은 기기 속도와 사고 시간에 따라 달라집니다). 3단계 점진적 평가(빠르게/정밀/최대)와 승률 배지를 100% 오프라인으로 지원합니다.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -1398,7 +1414,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "그랜드마스터 맥스",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -1589,7 +1605,11 @@ const messages = {
     "shareEndgameText": "이 체스 국면을 풀어보세요! ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "보드 이미지 저장 및 링크 복사 완료.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 힌트",
+    "studyHintPiece": "힌트: 표시된 기물({sq})을 움직여 보세요",
+    "studyHintMove": "힌트: {move} 수를 시도해 보세요",
+    "studyGuessHintsUsed": "힌트 {n}회 사용"
   },
   "es": {
     "name": "Español",
@@ -1669,7 +1689,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 niveles en JS puro:</strong> Motor Alpha-Beta en JavaScript puro, de Principiante a Gran Maestro Máx (la fuerza real depende de la velocidad del dispositivo y del tiempo de cálculo), con evaluación progresiva (Rápida / Profunda / Máxima) y porcentajes de victoria — 100 % sin conexión.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -1716,7 +1736,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Gran Maestro Máx",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -1907,7 +1927,11 @@ const messages = {
     "shareEndgameText": "¿Puedes resolver esta posición de ajedrez? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Imagen guardada y enlace copiado.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Pista",
+    "studyHintPiece": "Pista: mueve la pieza marcada en {sq}",
+    "studyHintMove": "Pista: prueba {move}",
+    "studyGuessHintsUsed": "{n} pista(s) usada(s)"
   },
   "pt": {
     "name": "Português",
@@ -1987,7 +2011,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 níveis em JS puro:</strong> Motor Alpha-Beta em JavaScript puro, de Iniciante a Grande Mestre Máx (a força real depende da velocidade do dispositivo e do tempo de cálculo), com avaliação progressiva (Rápida / Profunda / Máxima) e probabilidades de vitória — 100% offline.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -2034,7 +2058,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Grande Mestre Máx",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -2225,7 +2249,11 @@ const messages = {
     "shareEndgameText": "Consegue resolver esta posição de xadrez? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Imagem salva e link copiado.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Dica",
+    "studyHintPiece": "Dica: mova a peça destacada em {sq}",
+    "studyHintMove": "Dica: tente {move}",
+    "studyGuessHintsUsed": "{n} dica(s) usada(s)"
   },
   "fr": {
     "name": "Français",
@@ -2305,7 +2333,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 niveaux en JS pur :</strong> Moteur Alpha-Beta en JavaScript pur, de Débutant à Grand Maître Max (la force réelle dépend de la vitesse de l’appareil et du temps de réflexion), avec évaluation progressive (Rapide / Approfondie / Maximale) — 100 % hors ligne.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -2352,7 +2380,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Grand Maître Max",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -2543,7 +2571,11 @@ const messages = {
     "shareEndgameText": "Pouvez-vous résoudre cette position d’échecs ? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Image enregistrée et lien copié.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Indice",
+    "studyHintPiece": "Indice : déplacez la pièce indiquée en {sq}",
+    "studyHintMove": "Indice : essayez {move}",
+    "studyGuessHintsUsed": "{n} indice(s) utilisé(s)"
   },
   "de": {
     "name": "Deutsch",
@@ -2623,7 +2655,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 reine JS-Stufen:</strong> Reine JavaScript-Alpha-Beta-Engine von Anfänger bis Großmeister Max (tatsächliche Spielstärke abhängig von Gerät und Bedenkzeit), mit stufenweiser Bewertung (Schnell / Tief / Maximal) und Gewinnchancen — 100 % offline.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -2670,7 +2702,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Großmeister Max",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -2861,7 +2893,11 @@ const messages = {
     "shareEndgameText": "Kannst du diese Schachstellung lösen? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Bild gespeichert und Link kopiert.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Tipp",
+    "studyHintPiece": "Tipp: Ziehe die markierte Figur auf {sq}",
+    "studyHintMove": "Tipp: Probiere {move}",
+    "studyGuessHintsUsed": "{n} Tipp(s) genutzt"
   },
   "it": {
     "name": "Italiano",
@@ -2941,7 +2977,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 livelli in JS puro:</strong> Motore Alpha-Beta in JavaScript puro, da Principiante a Grande Maestro Max (la forza effettiva dipende dal dispositivo e dal tempo di calcolo), con valutazione progressiva (Veloce / Profonda / Massima) — 100% offline.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -2988,7 +3024,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Grande Maestro Max",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -3179,7 +3215,11 @@ const messages = {
     "shareEndgameText": "Riesci a risolvere questa posizione di scacchi? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Immagine salvata e link copiato.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Aiuto",
+    "studyHintPiece": "Aiuto: muovi il pezzo evidenziato su {sq}",
+    "studyHintMove": "Aiuto: prova {move}",
+    "studyGuessHintsUsed": "{n} aiuto/i usato/i"
   },
   "ru": {
     "name": "Русский",
@@ -3259,7 +3299,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 уровней на чистом JS:</strong> Движок Alpha-Beta на чистом JavaScript от Новичка до Гроссмейстера Макс (реальная сила зависит от скорости устройства и времени расчёта), с пошаговой оценкой (Быстро / Глубоко / Максимум) — 100% офлайн.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -3306,7 +3346,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Гроссмейстер Макс",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -3497,7 +3537,11 @@ const messages = {
     "shareEndgameText": "Сможете решить эту шахматную позицию? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Изображение сохранено, ссылка скопирована.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Подсказка",
+    "studyHintPiece": "Подсказка: походите фигурой с {sq}",
+    "studyHintMove": "Подсказка: попробуйте {move}",
+    "studyGuessHintsUsed": "Подсказок: {n}"
   },
   "tr": {
     "name": "Türkçe",
@@ -3577,7 +3621,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 Saf JS Seviyesi:</strong> Başlangıçtan Büyükusta Maks’a saf JavaScript Alpha-Beta motoru (gerçek güç cihaz hızına ve düşünme süresine bağlıdır); kademeli değerlendirme (Hızlı / Derin / Maksimum) ile %100 çevrimdışı.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -3624,7 +3668,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Büyükusta Maks",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -3815,7 +3859,11 @@ const messages = {
     "shareEndgameText": "Bu satranç konumunu çözebilir misin? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Görsel kaydedildi ve bağlantı kopyalandı.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 İpucu",
+    "studyHintPiece": "İpucu: {sq} karesindeki taşı oynayın",
+    "studyHintMove": "İpucu: {move} hamlesini deneyin",
+    "studyGuessHintsUsed": "{n} ipucu kullanıldı"
   },
   "ar": {
     "name": "العربية",
@@ -3895,7 +3943,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 مستويات بمحرك JS خالص:</strong> محرك بحث Alpha-Beta بـ JavaScript الخالص من مبتدئ إلى أستاذ كبير أقصى (تعتمد القوة الفعلية على سرعة الجهاز ووقت التفكير)، مع تقييم تدريجي (سريع / عميق / أقصى) — يعمل 100% دون إنترنت.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -3942,7 +3990,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "أستاذ كبير أقصى",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -4133,7 +4181,11 @@ const messages = {
     "shareEndgameText": "هل يمكنك حل هذا الوضع في الشطرنج؟ ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "تم حفظ الصورة ونسخ الرابط.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 تلميح",
+    "studyHintPiece": "تلميح: حرّك القطعة المحددة في {sq}",
+    "studyHintMove": "تلميح: جرّب {move}",
+    "studyGuessHintsUsed": "استُخدم {n} تلميح"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4213,7 +4265,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 शुद्ध JS स्तर:</strong> शुरुआती से ग्रैंडमास्टर मैक्स तक शुद्ध JavaScript Alpha-Beta इंजन (वास्तविक क्षमता डिवाइस की गति और सोचने के समय पर निर्भर करती है), क्रमिक मूल्यांकन (तेज़ / गहन / अधिकतम) के साथ — 100% ऑफ़लाइन।",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -4260,7 +4312,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "ग्रैंडमास्टर मैक्स",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -4451,7 +4503,11 @@ const messages = {
     "shareEndgameText": "क्या आप इस शतरंज की स्थिति को हल कर सकते हैं? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "छवि सहेजी गई और लिंक कॉपी हो गया।",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 संकेत",
+    "studyHintPiece": "संकेत: {sq} पर चिह्नित मोहरे को चलें",
+    "studyHintMove": "संकेत: {move} आज़माएँ",
+    "studyGuessHintsUsed": "{n} संकेत उपयोग"
   },
   "bn": {
     "name": "বাংলা",
@@ -4531,7 +4587,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>৬টি বিশুদ্ধ JS স্তর:</strong> নতুন থেকে গ্র্যান্ডমাস্টার ম্যাক্স পর্যন্ত বিশুদ্ধ JavaScript Alpha-Beta ইঞ্জিন (প্রকৃত শক্তি ডিভাইসের গতি ও ভাবনার সময়ের উপর নির্ভর করে), ধাপে ধাপে মূল্যায়ন (দ্রুত / গভীর / সর্বোচ্চ) সহ — ১০০% অফলাইন।",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -4578,7 +4634,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "গ্র্যান্ডমাস্টার ম্যাক্স",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -4769,7 +4825,11 @@ const messages = {
     "shareEndgameText": "আপনি কি এই দাবা অবস্থানটি সমাধান করতে পারবেন? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "ছবি সংরক্ষিত এবং লিংক কপি হয়েছে।",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 ইঙ্গিত",
+    "studyHintPiece": "ইঙ্গিত: {sq} ঘরের চিহ্নিত ঘুঁটিটি চালুন",
+    "studyHintMove": "ইঙ্গিত: {move} চেষ্টা করুন",
+    "studyGuessHintsUsed": "{n}টি ইঙ্গিত ব্যবহৃত"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4849,7 +4909,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 Level JS Murni:</strong> Mesin Alpha-Beta JavaScript murni dari Pemula hingga Grandmaster Maks (kekuatan aktual bergantung pada kecepatan perangkat dan waktu berpikir), dengan evaluasi bertahap (Cepat / Dalam / Maksimal) — 100% luring.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -4896,7 +4956,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Grandmaster Maks",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -5087,7 +5147,11 @@ const messages = {
     "shareEndgameText": "Bisakah kamu selesaikan posisi catur ini? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Gambar disimpan dan tautan disalin.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Petunjuk",
+    "studyHintPiece": "Petunjuk: gerakkan bidak yang ditandai di {sq}",
+    "studyHintMove": "Petunjuk: coba {move}",
+    "studyGuessHintsUsed": "{n} petunjuk dipakai"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -5167,7 +5231,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>6 cấp độ JS thuần:</strong> Động cơ tìm kiếm Alpha-Beta bằng JavaScript thuần từ Nhập môn đến Đại kiện tướng Tối đa (sức cờ thực tế tùy thuộc tốc độ thiết bị và thời gian tính), kèm đánh giá từng bước (Nhanh / Sâu / Tối đa) — 100% ngoại tuyến.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -5214,7 +5278,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "Đại kiện tướng Tối đa",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -5405,7 +5469,11 @@ const messages = {
     "shareEndgameText": "Bạn giải được thế cờ vua này không? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "Đã lưu ảnh bàn cờ và sao chép liên kết.",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 Gợi ý",
+    "studyHintPiece": "Gợi ý: di chuyển quân được đánh dấu ở {sq}",
+    "studyHintMove": "Gợi ý: thử nước {move}",
+    "studyGuessHintsUsed": "Đã dùng {n} gợi ý"
   },
   "th": {
     "name": "ไทย",
@@ -5485,7 +5553,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap a piece, then tap a highlighted square to move. Supports castling, en passant, and pawn promotion. Tap <em>Swap</em> to switch sides anytime.",
     "helpTools": "<strong>Controls:</strong> <em>Undo / Redo</em> steps back or forward; <em>Evaluate</em> shows top ranked moves with win percentages (tap any badge to play that move); <em>Game</em> opens New Game, 100 Classic Studies, Endgame Setup, and PGN/FEN import &amp; export.",
-    "helpLevels": "<strong>6 AI Levels:</strong> Pure-JavaScript engine from Beginner to Grandmaster Max, plus progressive evaluation (Fast / Deep / Maximum) with ranked win percentages.",
+    "helpLevels": "<strong>ระดับ AI JS ล้วน 6 ระดับ:</strong> เอนจินค้นหา Alpha-Beta ด้วย JavaScript ล้วน ตั้งแต่มือใหม่ถึงแกรนด์มาสเตอร์สูงสุด (ความแข็งแกร่งจริงขึ้นอยู่กับความเร็วอุปกรณ์และเวลาคิด) พร้อมการประเมินแบบไล่ระดับ (เร็ว / ลึก / สูงสุด) — ใช้งานออฟไลน์ 100%",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -5532,7 +5600,7 @@ const messages = {
     "firstMoveLabel": "First move",
     "youPlayRed": "You: Red",
     "youPlayBlack": "You: Black",
-    "level6": "Grandmaster Max",
+    "level6": "แกรนด์มาสเตอร์สูงสุด",
     "evalStrengthLabel": "Evaluation speed",
     "evalFast": "Fast (~0.6s)",
     "evalDeep": "Deep (~2.2s)",
@@ -5723,7 +5791,11 @@ const messages = {
     "shareEndgameText": "คุณแก้หมากรุกตานี้ได้ไหม? ({turn})",
     "shareEndgameTitle": "Share endgame",
     "savedEndgameImgAndCopied": "บันทึกรูปและคัดลอกลิงก์แล้ว",
-    "copiedEndgameShare": "Link copied."
+    "copiedEndgameShare": "Link copied.",
+    "studyHint": "💡 คำใบ้",
+    "studyHintPiece": "คำใบ้: เดินหมากที่ไฮไลต์บน {sq}",
+    "studyHintMove": "คำใบ้: ลองเดิน {move}",
+    "studyGuessHintsUsed": "ใช้คำใบ้ {n} ครั้ง"
   }
 };
 

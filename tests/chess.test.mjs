@@ -1,11 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const req = createRequire(import.meta.url);
 const E = req('../engine.js');
 const AI = req('../ai.js');
 const C = req('../classics.js');
+const L = req('../locales.js');
 
 test('standard opening has 20 legal moves, perft(3)=8902, and FEN round-trips', () => {
   const st = E.parseFen(E.INITIAL_FEN);
@@ -101,6 +103,42 @@ test('all 100 built-in classic studies have valid FENs, legal moves, and verifie
       const gs = E.getGameStatus(st);
       assert.equal(gs.over, true, 'Expected checkmate in ' + g.id);
       assert.equal(gs.reason, 'checkmate', 'Expected checkmate reason in ' + g.id);
+    }
+  }
+  const fischer = C.GAMES.find(g => g.id === 'cls-game-of-century');
+  assert.equal(fischer.moves.length, 82);
+  assert.equal(fischer.mate, true);
+  const kasparov = C.GAMES.find(g => g.id === 'cls-kasparov-topalov');
+  assert.equal(kasparov.moves.length, 87);
+  const carlsen = C.GAMES.find(g => g.id === 'cls-carlsen-anand');
+  assert.equal(carlsen.moves.length, 115);
+  const byrne = C.GAMES.find(g => g.id === 'cls-byrne-fischer');
+  assert.equal(byrne.moves.length, 42);
+});
+
+test('R106: guess anti-leak+hint, paired move log, honest 18-lang engine wording, default Lv.2', () => {
+  const appJs = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+  const cfg = readFileSync(new URL('../config.js', import.meta.url), 'utf8');
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+
+  assert.match(cfg, /defaultLevel:\s*2\b/);
+  assert.doesNotMatch(readme, /\b\d{4}\+?\s*ELO\b/i);
+  assert.match(html, /id="studyHintBtn"/);
+  assert.match(appJs, /studyEvalPausedByGuess/);
+  assert.match(appJs, /hideEvalForGuess/);
+  assert.match(appJs, /function appendPairedMoves/);
+  assert.match(css, /\.move-pair\s*\{/);
+  assert.match(css, /\.move-num\s*\{/);
+  assert.match(css, /\.move-ellipsis\s*\{/);
+
+  for (const [lang, t] of Object.entries(L.messages)) {
+    assert.ok(t.studyHint && t.studyHintPiece && t.studyHintMove && t.studyGuessHintsUsed, `Missing hint keys in ${lang}`);
+    assert.doesNotMatch(t.helpLevels, /\b\d{4}\+?\s*ELO\b/i, `Unexpected ELO claim in ${lang}`);
+    if (lang !== 'en') {
+      assert.notEqual(t.helpLevels, L.messages.en.helpLevels, `Untranslated helpLevels in ${lang}`);
+      assert.notEqual(t.level6, L.messages.en.level6, `Untranslated level6 in ${lang}`);
     }
   }
 });
